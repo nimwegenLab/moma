@@ -28,7 +28,7 @@ COPY docker/moma.py moma.py
 RUN pyinstaller --onefile --name moma moma.py
 
 
-FROM ubuntu:18.04 as gurobi_builder
+FROM ubuntu:20.04 as gurobi_builder
 
 ARG GRB_VERSION
 ARG GRB_SHORT_VERSION
@@ -48,8 +48,7 @@ RUN --mount=type=cache,target=/var/cache/apt/ apt-get update \
     && rm -rf gurobi/linux64/docs
 
 ### Build container with MoMA
-#FROM ubuntu:18.04 as moma_builder
-FROM ubuntu:18.04
+FROM ubuntu:20.04
 
 RUN apt-get update && \
     apt-get install -y maven openjdk-8-jre
@@ -76,10 +75,9 @@ RUN ${build_dir}/deploy.sh
 #    ${build_dir}/deploy.sh
 
 ### Build image based on nvidia/cuda image
-#FROM ubuntu:18.04
 
 RUN --mount=type=cache,target=/var/cache/apt/ apt-get update && \
-    apt-get install -y vim tmux xvfb openjdk-11-jdk
+    apt-get install -y vim tmux xvfb openjdk-8-jdk
 
 #ARG build_dir="/build_dir"
 
